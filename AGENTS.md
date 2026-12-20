@@ -8,6 +8,7 @@ The v0 product is an installable tool, not a hosted memory service, context prot
 
 ## Architecture Boundaries
 
+- Before changing architecture, the data model, or the external contract, check `docs/adr/`; to overturn an existing decision, write a new ADR that supersedes it instead of editing the old one.
 - Keep provider-neutral workflow instructions in one shared `skills/` source of truth.
 - Keep `.claude-plugin/plugin.json` and `.codex-plugin/plugin.json` as thin native packaging manifests. Do not duplicate workflow behavior in host adapters.
 - Keep the Python 3.11+ core deterministic and standard-library-only unless a dependency is explicitly justified.
@@ -19,7 +20,7 @@ The v0 product is an installable tool, not a hosted memory service, context prot
 - `init` supports only new or empty targets, previews by default, writes only with explicit apply intent, and never overwrites existing files.
 - `adopt` validates recognized layouts, remains read-only by default, and may add only `.second-brain/config.json` when explicitly applied. It must not move or rewrite existing content.
 - `doctor` is always read-only and fails closed for unsupported schema versions or unsafe paths.
-- `claim` previews by default and, only with explicit apply intent, exclusively reserves one empty regular file within exactly one configured content root. It receives no note bytes and creates no parents. New-file skills require claim, native same-identity/empty verification, then native semantic edit; failed gates stop with visible partial state.
+- `claim` previews by default and, only with explicit apply intent, exclusively reserves one empty regular file within exactly one configured content root. It receives no note bytes and creates no parents. New-file skills require claim, native same-identity/empty verification, then native semantic edit; failed gates stop with visible partial state. (ADR `docs/adr/0002-exclusive-claim-verify-native-edit.md`)
 - Defer `migrate`, transaction journals, rollback hashes, MCP, RAG, GUI, telemetry, and background synchronization until a demonstrated use case requires them.
 
 ## Safety and Privacy
