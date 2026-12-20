@@ -188,4 +188,4 @@ Read [Contributing](CONTRIBUTING.md) before opening a change. Report vulnerabili
 
 ## License
 
-Threadroot is distributed under the [Apache License 2.0](LICENSE). The license covers Threadroot contributions; it does not license user vault content or project trademarks.
+Threadroot is distributed under the [Apache License 2.0](LICENSE). The license covers Threadroot contributions; it does not license user vault content or project trademarks. (ADR `docs/adr/0001-apache-2-license.md`)
