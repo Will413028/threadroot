@@ -105,6 +105,23 @@ jobs:
       - run: python scripts/check_public.py .
       - run: python scripts/check_public.py dist
 
+  gate:
+    # The only required check on main: it passes when every other job in this workflow succeeded or was skipped.
+    name: gate (ci)
+    if: always()
+    needs: [test, release-artifacts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Every job succeeded or was skipped
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "a needed job ended with: $r"; exit 1 ;; esac
+          done
+
   release-artifacts:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -761,7 +778,7 @@ if phase == "record-success":
         jobs = _yaml_mapping_body(workflow, "jobs", 0)
         self.assertEqual(
             re.findall(r"^  ([A-Za-z0-9_-]+):\s*$", jobs, re.MULTILINE),
-            ["test", "release-artifacts"],
+            ["test", "gate", "release-artifacts"],
         )
         test_job = _yaml_mapping_body(jobs, "test", 2)
         release_job = _yaml_mapping_body(jobs, "release-artifacts", 2)
