@@ -45,6 +45,7 @@ The v0 product is an installable tool, not a hosted memory service, context prot
 
 ## Git Hygiene
 
+- Branch model: daily work goes to `dev`; `main` changes only through a `dev` → `main` PR merged with a merge commit once `gate (ci)` is green.
 - Preserve unrelated worktree changes and stage exact paths only.
 - Do not commit generated user vaults, dogfood output, local configuration, or host-private context.
 - Do not commit, push, publish, or create a release unless the current task explicitly authorizes it.
